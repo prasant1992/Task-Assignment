@@ -1,0 +1,18 @@
+<div class="card-title justify-center text-3xl text-primary">Edit Task</div>
+<form [formGroup]="editForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-4 w-full">
+    <label for="title">Title:</label>
+    <input id="title" class="input w-full" type="text" formControlName="title" />
+    @if (editForm.controls['title'].invalid && editForm.controls['title'].touched) {
+        <div class="validation-hint text-error">* Title is required</div>
+    }
+    <label for="description">Description:</label>
+    <textarea id="description" class="input w-full h-24 md:h-48 lg:h-64" formControlName="description"></textarea>
+    <div class="flex items-center gap-3">
+        <input id="isCompleted" type="checkbox" class="checkbox" formControlName="isCompleted" />
+        <label for="isCompleted">Completed</label>
+    </div>
+    <div class="flex items-center justify-end gap-3">
+        <button type="button" class="btn btn-secondary" routerLink="/">Cancel</button>
+        <button type="submit" class="btn btn-primary" [disabled]="!editForm.valid">Save</button>
+    </div>
+</form>
