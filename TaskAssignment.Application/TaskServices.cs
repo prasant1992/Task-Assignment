@@ -72,5 +72,26 @@ namespace TaskAssignment.Application
             }
             return false;
         }
+
+        public async Task<TaskItem> UpdateItem(TaskItemDto item)
+        {
+            try
+            {
+                return await _toDoItemRepository.Update(new TaskItem
+                {
+                    Id = item.Id,
+                    Title = item.Title,
+                    Description = item.Description,
+                    IsCompleted = item.IsCompleted,
+                    CreatedAt = item.CreatedAt,
+                    UpdatedAt = item.UpdatedAt
+                });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, $"Error updating item:{item.Id}");
+            }
+            return null;
+        }
     }
 }
