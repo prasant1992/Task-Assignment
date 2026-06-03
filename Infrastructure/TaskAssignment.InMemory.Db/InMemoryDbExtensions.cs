@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using TaskAssignment.Application.Interfaces;
+using TaskAssignment.InMemory.Db.Repository;
 
 namespace TaskAssignment.InMemory.Db
 {
@@ -7,7 +8,7 @@ namespace TaskAssignment.InMemory.Db
     {
         public static IServiceCollection AddInMemoryDb(this IServiceCollection services)
         {
-            services.AddSingleton<ITaskItemRepository,ITaskItemRepository>();
+            services.AddSingleton<ITaskItemRepository,TaskItemRepository>();
 
             return services;
         }
