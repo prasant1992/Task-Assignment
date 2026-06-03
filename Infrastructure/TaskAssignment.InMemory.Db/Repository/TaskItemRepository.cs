@@ -41,6 +41,19 @@ namespace TaskAssignment.InMemory.Db.Repository
             }).ToList();
         }
 
+        public async Task<TaskItem> Update(TaskItem item)
+        {
+            var existingItem = _items.FirstOrDefault(i => i.Id == item.Id);
+            if (existingItem is null) return null;
+
+            existingItem.Title = item.Title;
+            existingItem.Description = item.Description;
+            existingItem.IsCompleted = item.IsCompleted;
+            existingItem.UpdatedAt = DateTime.UtcNow;
+
+            return item;
+        }
+
         private int GetNextId()
         {
             if (_items.Count == 0) return 1;
