@@ -1,5 +1,6 @@
 ﻿using TaskAssignment.InMemory.Db;
 
+
 namespace TaskAssignment.Api.Configs
 {
     public static class ServicesConfig
