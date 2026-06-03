@@ -2,6 +2,14 @@
 <div class="flex items-start ...">
     <button class="py-4 btn btn-primary" routerLink="create">Add Task</button>
 </div>
+@if(!isEmpty()) {
+    <div class="my-4 flex flex-wrap items-center gap-2">
+        <span class="text-sm font-semibold uppercase tracking-wide text-base-content/70">Filter</span>
+        <button class="btn btn-sm" [class.btn-active]="isFilterSelected('all')" (click)="setFilter('all')">All</button>
+        <button class="btn btn-sm" [class.btn-active]="isFilterSelected('pending')" (click)="setFilter('pending')">Pending</button>
+        <button class="btn btn-sm" [class.btn-active]="isFilterSelected('completed')" (click)="setFilter('completed')">Completed</button>
+    </div>
+}
 @if(isEmpty()){
     <div role="alert" class="alert alert-info my-2">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="h-6 w-6 shrink-0 stroke-current">
@@ -10,32 +18,38 @@
         <span>No task items exist. Please add some...</span>
     </div>
 } @else {
-    <ul class="list">
-        @for (item of items(); track item.id; let i = $index) {
-            <li class="list-row">
-                <div class="rounded-box text-4xl font-thin opacity-30 tabular-nums bg-gray-600 size-16 text-center text-white py-2">{{i+1}}</div>
-                <div class="text-3xl">
-                    <div>{{item.title}}</div>
-                    <div class="text-sm font-normal text-base-content/70">
-                        <span>Created: {{ item.createdAt | date:'medium' }}</span>
+    @if(filteredItems().length === 0) {
+        <div role="alert" class="alert alert-info my-2">
+            <span>No {{ selectedFilter() }} tasks found.</span>
+        </div>
+    } @else {
+        <ul class="list">
+            @for (item of filteredItems(); track item.id; let i = $index) {
+                <li class="list-row">
+                    <div class="rounded-box text-4xl font-thin opacity-30 tabular-nums bg-gray-600 size-16 text-center text-white py-2">{{i+1}}</div>
+                    <div class="text-3xl">
+                        <div>{{item.title}}</div>
+                        <div class="text-sm font-normal text-base-content/70">
+                            <span>Created: {{ item.createdAt | date:'medium' }}</span>
+                        </div>
+                        <div class="text-sm font-normal text-base-content/70">
+                            <span>Updated: {{ item.updatedAt ? (item.updatedAt | date:'medium') : 'Never' }}</span>
+                        </div>
                     </div>
-                    <div class="text-sm font-normal text-base-content/70">
-                        <span>Updated: {{ item.updatedAt ? (item.updatedAt | date:'medium') : 'Never' }}</span>
+                    <p class="list-col-wrap text-xs">{{item.description}}</p>
+                    <div class="flex items-center gap-2">
+                        @if(item.isCompleted) {
+                            <span class="badge badge-success">Completed</span>
+                        } @else {
+                            <span class="badge badge-warning">Pending</span>
+                        }
                     </div>
-                </div>
-                <p class="list-col-wrap text-xs">{{item.description}}</p>
-                <div class="flex items-center gap-2">
-                    @if(item.isCompleted) {
-                        <span class="badge badge-success">Completed</span>
-                    } @else {
-                        <span class="badge badge-warning">Pending</span>
-                    }
-                </div>
-                <div class="flex gap-2">
-                    <button class="btn btn-secondary" [routerLink]="['/edit', item.id]">Edit</button>
-                    <button class="btn btn-error" (click)="deleteItem(item.id)">Delete</button>
-                </div>
-            </li>
-        }
-    </ul>
+                    <div class="flex gap-2">
+                        <button class="btn btn-secondary" [routerLink]="['/edit', item.id]">Edit</button>
+                        <button class="btn btn-error" (click)="deleteItem(item.id)">Delete</button>
+                    </div>
+                </li>
+            }
+        </ul>
+    }
 }

@@ -1,9 +1,11 @@
 import { DatePipe } from '@angular/common';
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { TaskAssignmentService } from '../../core/services/taskassignment-service';
 import { TaskItem } from '../../core/services/model/TaskItem';
 import { RouterLink } from '@angular/router';
 import { ToastService } from '../../core/services/toast-service';
+
+type TaskFilter = 'all' | 'pending' | 'completed';
 
 @Component({
   selector: 'app-taskassignmentlist',
@@ -17,6 +19,21 @@ export class TaskAssignmentList implements OnInit {
 
   protected isEmpty = signal(true);
   protected items = signal<TaskItem[]>([]);
+  protected selectedFilter = signal<TaskFilter>('all');
+  protected filteredItems = computed(() => {
+    const filter = this.selectedFilter();
+    const items = this.items();
+
+    if (filter === 'pending') {
+      return items.filter(item => !item.isCompleted);
+    }
+
+    if (filter === 'completed') {
+      return items.filter(item => item.isCompleted);
+    }
+
+    return items;
+  });
 
   async ngOnInit() {
     try {
@@ -29,6 +46,14 @@ export class TaskAssignmentList implements OnInit {
       console.log(error);
       this.toastService.error("An internal error has occurred");
     }
+  }
+
+  protected setFilter(filter: TaskFilter) {
+    this.selectedFilter.set(filter);
+  }
+
+  protected isFilterSelected(filter: TaskFilter) {
+    return this.selectedFilter() === filter;
   }
 
   async deleteItem(id: number) {

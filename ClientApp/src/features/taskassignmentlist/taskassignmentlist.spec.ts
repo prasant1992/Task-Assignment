@@ -19,6 +19,14 @@ describe('TaskAssignmentList', () => {
       isCompleted: false,
       createdAt: '2026-06-01T09:30:00Z',
       updatedAt: '2026-06-02T14:45:00Z'
+    },
+    {
+      id: 2,
+      title: 'Task 2',
+      description: 'Completed task description',
+      isCompleted: true,
+      createdAt: '2026-06-01T10:30:00Z',
+      updatedAt: '2026-06-02T15:45:00Z'
     }
   ];
 
@@ -64,5 +72,37 @@ describe('TaskAssignmentList', () => {
     expect(textContent).toContain('Updated:');
     expect(textContent).toContain(expectedCreatedAt);
     expect(textContent).toContain(expectedUpdatedAt);
+  });
+
+  it('should filter pending and completed tasks', async () => {
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const buttons = Array.from(fixture.nativeElement.querySelectorAll('button')) as HTMLButtonElement[];
+    const allButton = buttons.find(button => button.textContent?.trim() === 'All');
+    const pendingButton = buttons.find(button => button.textContent?.trim() === 'Pending');
+    const completedButton = buttons.find(button => button.textContent?.trim() === 'Completed');
+
+    expect(allButton).toBeTruthy();
+    expect(pendingButton).toBeTruthy();
+    expect(completedButton).toBeTruthy();
+
+    pendingButton!.click();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Task 1');
+    expect(fixture.nativeElement.textContent).not.toContain('Task 2');
+
+    completedButton!.click();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Task 2');
+    expect(fixture.nativeElement.textContent).not.toContain('Task 1');
+
+    allButton!.click();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Task 1');
+    expect(fixture.nativeElement.textContent).toContain('Task 2');
   });
 });
