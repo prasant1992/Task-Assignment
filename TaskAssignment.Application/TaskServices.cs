@@ -1,35 +1,40 @@
 using Microsoft.Extensions.Logging;
 using TaskAssignment.Application.Dtos;
 using TaskAssignment.Application.Interfaces;
-using TaskAssignment.Application.Interfaces.Mapper;
-using TaskAssignment.Domain.Entity;
 
 namespace TaskAssignment.Application
 {
     public class TaskServices
     {
         private readonly ITaskItemRepository _toDoItemRepository;
-        private readonly ITaskItemDoMapperRepository _toItemDoMapperRepository;
         private readonly ILogger<TaskServices> _logger;
 
-        public TaskServices(ITaskItemRepository toDoItemRepository, ILogger<TaskServices> logger, ITaskItemDoMapperRepository toItemDoMapperRepository)
+        public TaskServices(ITaskItemRepository toDoItemRepository, ILogger<TaskServices> logger)
         {
             _toDoItemRepository = toDoItemRepository;
             _logger = logger;
-            _toItemDoMapperRepository = toItemDoMapperRepository;
         }
 
-        public async Task<IEnumerable<TaskItem>> GetAllToDoItems()
+        public async Task<IEnumerable<TaskItemDto>> GetAllToDoItems()
         {
             try
             {
-                return await _toDoItemRepository.GetAll();
+                List<TaskItem> items =  (await _toDoItemRepository.GetAll()).ToList();
+                return items.Select(i => new TaskItemDto
+                {
+                    Id = i.Id,
+                    Title = i.Title,
+                    Description = i.Description,
+                    IsCompleted = i.IsCompleted,
+                    CreatedAt = i.CreatedAt,
+                    UpdatedAt = i.UpdatedAt
+                }).ToList();
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error retrieving all ToDo items");
+                _logger.LogError(ex, "Error retrieving all task items");
             }
-           return Enumerable.Empty<TaskItem>();
+           return new List<TaskItemDto>();
         }
 
       
@@ -37,7 +42,15 @@ namespace TaskAssignment.Application
         {           
             try
             {
-                return await _toDoItemRepository.Add(_toItemDoMapperRepository.TaskItemDtoToTaskItem(item));
+                return await _toDoItemRepository.Add(new TaskItem
+                {
+                    Id = item.Id,
+                    Title = item.Title,
+                    Description = item.Description,
+                    IsCompleted = item.IsCompleted,
+                    CreatedAt = item.CreatedAt,
+                    UpdatedAt = item.UpdatedAt
+                });
             }
             catch (Exception ex)
             {
