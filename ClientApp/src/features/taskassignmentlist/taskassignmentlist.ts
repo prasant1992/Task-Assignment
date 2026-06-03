@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { TaskAssignmentService } from '../../core/services/taskassignment-service';
 import { TaskItem } from '../../core/services/model/TaskItem';
@@ -6,7 +7,7 @@ import { ToastService } from '../../core/services/toast-service';
 
 @Component({
   selector: 'app-taskassignmentlist',
-  imports: [RouterLink],
+  imports: [RouterLink, DatePipe],
   templateUrl: './taskassignmentlist.html',
   styleUrl: './taskassignmentlist.css'
 })
