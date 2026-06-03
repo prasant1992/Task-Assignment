@@ -46,6 +46,6 @@ namespace TaskAssignment.Api.Controllers
             var updatedItem = await _taskServices.UpdateItem(item);
             if (updatedItem is null) return NotFound();
             return Ok(updatedItem);
-         }
+        }
     }
 }
