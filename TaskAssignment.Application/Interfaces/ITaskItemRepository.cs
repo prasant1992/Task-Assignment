@@ -7,5 +7,6 @@ namespace TaskAssignment.Application.Interfaces
         Task<IEnumerable<TaskItem>> GetAll();
         Task<TaskItem?> Add(TaskItem item);
         Task<int> Delete(int id);
+        Task<TaskItem> Update(TaskItem item);
     }
 }
