@@ -1,0 +1,21 @@
+<div class="card-title justify-center text-3xl text-primary">Add Item</div>
+<form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-4 w-full">
+    <label for="title">Title: </label>
+    <input id="title" class="input w-full" type="text" formControlName="title" />
+    @if (taskForm.controls['title'].invalid && taskForm.controls['title'].touched) {
+        <div class="validation-hint text-error">* Title is required</div>
+    }
+    <label for="description">Description: </label>
+    <textarea id="description" class="input w-full h-24 md:h-48 lg:h-64" formControlName="description"></textarea>
+    @if (taskForm.controls['description'].invalid && taskForm.controls['description'].touched) {
+        <div class="validation-hint text-error">* Description is required</div>
+    }
+    <div class="flex items-center gap-3">
+        <input id="isCompleted" type="checkbox" class="checkbox" formControlName="isCompleted" />
+        <label for="isCompleted">Completed</label>
+    </div>
+    <div class="flex items-center justify-end gap-3">
+        <button class="btn btn-secondary" routerLink="/">Cancel</button>
+        <button type="submit" class="btn btn-primary" [disabled]="!taskForm.valid">Submit</button>
+    </div>
+</form>
