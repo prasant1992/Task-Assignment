@@ -15,7 +15,7 @@ namespace TaskAssignment.Application
             _logger = logger;
         }
 
-        public async Task<IEnumerable<TaskItemDto>> GetAllToDoItems()
+        public async Task<IEnumerable<TaskItemDto>> GetAllItems()
         {
             try
             {
@@ -38,7 +38,7 @@ namespace TaskAssignment.Application
         }
 
       
-        public async Task<TaskItem?> AddToDoItem(TaskItemDto item)
+        public async Task<TaskItem?> AddItem(TaskItemDto item)
         {           
             try
             {
@@ -59,7 +59,7 @@ namespace TaskAssignment.Application
             return null;
         }
 
-        public async Task<bool> DeleteToDoItem(int id)
+        public async Task<bool> DeleteItem(int id)
         {
             try
             {
